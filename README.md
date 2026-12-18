@@ -38,7 +38,7 @@ Você deve apenas editar o arquivo de atividade.js e apenas nos locais especific
 
 Uma vez que voce tiver feito o codigo de um exercicio, use o comando abaixo para rodar a bateria de testes:
 ```bash
-npm run test:NUMERO DO EXERCICIO
+npm run testar:NUMERO DO EXERCICIO
 ```
 Por exempo se fez o exercicio 1 use npm run test:01 e assim em diante
 Você pode tambem fazer a correção de todos os exercicios usando o comando
