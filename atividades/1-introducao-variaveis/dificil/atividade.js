@@ -8,11 +8,38 @@
  */
 
 function normalizeUser(input) {
-  // TODO: não mutar `input`; retorne um novo objeto
-  // Dicas úteis (não obrigatório usar):
-  // const safe = (v) => (v == null ? '' : String(v));
-  // const toIntOrNull = (v) => { const n = Number(v); return Number.isInteger(n) ? n : null; };
-  // const capitalizeWords = (s) => s.trim().split(/\s+/).map(p => p[0]?.toUpperCase() + p.slice(1).toLowerCase()).join(' ');
+    let name = null;
+    let email = null;
+    let age = null;
+
+    if (input.name) {
+        const palavras = String(input.name).trim().split(' ');
+        const resultado = [];
+        for (const palavra of palavras) {
+            if (palavra !== '') {
+                resultado.push(palavra[0].toUpperCase() + palavra.slice(1).toLowerCase());
+            }
+        }
+        if (resultado.length > 0) {
+            name = resultado.join(' ');
+        }
+    }
+
+    if (input.email) {
+        const emailLimpo = String(input.email).trim().toLowerCase();
+        if (emailLimpo !== '') {
+            email = emailLimpo;
+        }
+    }
+
+    if (input.age !== undefined && input.age !== null && String(input.age).trim() !== '') {
+        const idade = Number(input.age);
+        if (Number.isInteger(idade)) {
+            age = idade;
+        }
+    }
+
+    return { name, email, age };
 }
 
 module.exports={normalizeUser}
