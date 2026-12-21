@@ -10,7 +10,12 @@
  */
 
 function toCelsius(f) {
-  // FAÇA AQUI
+    const fahrenheit = Number(f);
+    if (Number.isNaN(fahrenheit)) {
+        throw new TypeError('Este valor é inválido!');
+    }
+    const celsius = ((fahrenheit - 32) * 5) / 9;
+    return Number(celsius.toFixed(2));
 }
 
 /**
@@ -18,7 +23,12 @@ function toCelsius(f) {
  * Fórmula: F = C * 9/5 + 32
  */
 function toFahrenheit(c) {
-  // FAÇA AQUI
+    const celsius = Number(c);
+    if (Number.isNaN(celsius)) {
+        throw new TypeError('Este valor inválido!');
+    } 
+    const fahrenheit = (celsius * 9) / 5 + 32;
+    return Number(fahrenheit.toFixed(2));
 }
 
 module.exports={toCelsius, toFahrenheit};
